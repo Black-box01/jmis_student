@@ -3,6 +3,7 @@
 import React, { useContext, useState } from "react";
 import { StudentContext } from "../components/StudentShell.jsx";
 import { supabase } from "../supabaseClient.js";
+import { studentPhotoUrl } from "../utils/photo.js";
 import { logAction } from "../api/auditLog.js";
 import { toast } from "react-toastify";
 import {
@@ -26,8 +27,11 @@ export default function StudentProfile() {
     address: student?.address || "",
   }));
   const [saving, setSaving] = useState(false);
+  const [photoOk, setPhotoOk] = useState(true);
 
   if (!student) return null;
+
+  const photo = studentPhotoUrl(student.passport);
 
   const saveProfile = async () => {
     setSaving(true);
@@ -64,8 +68,8 @@ export default function StudentProfile() {
             <div className="ap-card-head"><RiUserLine /> Account details</div>
             <div className="pad">
               <div className="d-flex align-items-center gap-3 mb-3">
-                {student.passport ? (
-                  <img src={student.passport} alt="" style={{ width: 64, height: 64, borderRadius: "50%", objectFit: "cover" }} />
+                {photo && photoOk ? (
+                  <img src={photo} alt="" onError={() => setPhotoOk(false)} style={{ width: 64, height: 64, borderRadius: "50%", objectFit: "cover" }} />
                 ) : (
                   <div style={{ width: 64, height: 64, borderRadius: "50%", background: "#e9ecef", display: "flex", alignItems: "center", justifyContent: "center" }}><RiUserLine size={26} color="#8a93a2" /></div>
                 )}

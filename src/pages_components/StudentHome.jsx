@@ -4,6 +4,7 @@ import React, { useContext, useEffect, useState } from "react";
 import Link from "next/link";
 import { StudentContext } from "../components/StudentShell.jsx";
 import { supabase } from "../supabaseClient.js";
+import { studentPhotoUrl } from "../utils/photo.js";
 import { norm } from "./StudentResourceKit.jsx";
 import {
   RiGraduationCapLine,
@@ -27,6 +28,7 @@ export default function StudentHome() {
   const [assignments, setAssignments] = useState([]);
   const [today, setToday] = useState(null);
   const [daysPresent, setDaysPresent] = useState(0);
+  const [photoOk, setPhotoOk] = useState(true);
 
   useEffect(() => {
     if (!student?.class) return;
@@ -57,13 +59,14 @@ export default function StudentHome() {
   if (!student) return null;
 
   const fmt = (d) => (d ? new Date(d).toLocaleDateString() : "");
+  const photo = studentPhotoUrl(student.passport);
 
   return (
     <div>
       <div className="ap-head">
         <div className="d-flex align-items-center gap-3">
-          {student.passport ? (
-            <img src={student.passport} alt="" style={{ width: 56, height: 56, borderRadius: "50%", objectFit: "cover" }} />
+          {photo && photoOk ? (
+            <img src={photo} alt="" onError={() => setPhotoOk(false)} style={{ width: 56, height: 56, borderRadius: "50%", objectFit: "cover" }} />
           ) : (
             <div style={{ width: 56, height: 56, borderRadius: "50%", background: "#e9ecef", display: "flex", alignItems: "center", justifyContent: "center" }}><RiGraduationCapLine size={26} color="#8a93a2" /></div>
           )}

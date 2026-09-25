@@ -119,11 +119,11 @@ export default function StudentHome() {
       <div className="ap-card mt-4">
         <div className="ap-card-head"><RiGraduationCapLine /> Quick links</div>
         <div className="d-flex flex-wrap gap-2 pad">
-          <Link className="ap-btn" href="/results"><RiBarChartBoxLine /> Check Results</Link>
-          <Link className="ap-btn" href="/assignments"><RiFileTextLine /> Assignments</Link>
-          <Link className="ap-btn" href="/notes"><RiBookOpenLine /> Notes</Link>
-          <Link className="ap-btn" href="/attendance"><RiTimeLine /> Attendance</Link>
-          <Link className="ap-btn" href="/profile"><RiGraduationCapLine /> My Profile</Link>
+          <Link className="ap-btn green" href="/results"><RiBarChartBoxLine /> Check Results</Link>
+          <Link className="ap-btn green" href="/assignments"><RiFileTextLine /> Assignments</Link>
+          <Link className="ap-btn green" href="/notes"><RiBookOpenLine /> Notes</Link>
+          <Link className="ap-btn green" href="/attendance"><RiTimeLine /> Attendance</Link>
+          <Link className="ap-btn green" href="/profile"><RiGraduationCapLine /> My Profile</Link>
         </div>
       </div>
 

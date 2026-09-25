@@ -10,6 +10,8 @@ import {
   RiUserLine,
   RiSaveLine,
   RiInformationLine,
+  RiFileCopyLine,
+  RiCheckLine,
 } from "react-icons/ri";
 import "../styles/AdminPages.css";
 
@@ -23,21 +25,35 @@ export default function StudentProfile() {
 
   const [form, setForm] = useState(() => ({
     sex: student?.sex || "",
+    email: student?.email || "",
     parentcontact: student?.parentcontact || "",
     address: student?.address || "",
   }));
   const [saving, setSaving] = useState(false);
   const [photoOk, setPhotoOk] = useState(true);
+  const [copied, setCopied] = useState(false);
 
   if (!student) return null;
 
   const photo = studentPhotoUrl(student.passport);
 
+  const copyToken = async () => {
+    if (!student.token) { toast.error("No access token is set for your account."); return; }
+    try {
+      await navigator.clipboard.writeText(student.token);
+      setCopied(true);
+      toast.success("Access token copied to clipboard.");
+      setTimeout(() => setCopied(false), 2000);
+    } catch (_) {
+      toast.error("Couldn't copy the token. Please select and copy it manually.");
+    }
+  };
+
   const saveProfile = async () => {
     setSaving(true);
     const { error } = await supabase
       .from("jmis_student")
-      .update({ sex: form.sex, parentcontact: form.parentcontact, address: form.address })
+      .update({ sex: form.sex, email: form.email, parentcontact: form.parentcontact, address: form.address })
       .eq("id", student.id);
     setSaving(false);
     if (error) { toast.error(error.message); return; }
@@ -49,7 +65,6 @@ export default function StudentProfile() {
   const immutable = [
     ["Name", student.name],
     ["Class", student.class],
-    ["Access token", "Hidden — used to sign in and check results"],
   ];
 
 
@@ -80,6 +95,23 @@ export default function StudentProfile() {
                   {immutable.map(([label, value]) => (
                     <tr key={label}><td className="ap-muted" style={{ width: 140 }}>{label}</td><td>{value}</td></tr>
                   ))}
+                  <tr>
+                    <td className="ap-muted" style={{ width: 140 }}>Access token</td>
+                    <td>
+                      <div className="d-flex align-items-center gap-2">
+                        <code style={{ wordBreak: "break-all" }}>{student.token || "—"}</code>
+                        <button
+                          type="button"
+                          className="ap-btn sm soft"
+                          onClick={copyToken}
+                          disabled={!student.token}
+                          title="Copy access token"
+                        >
+                          {copied ? <RiCheckLine /> : <RiFileCopyLine />} {copied ? "Copied" : "Copy"}
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
                 </tbody>
               </table>
               <p className="ap-muted" style={{ fontSize: "0.8rem", marginBottom: 0 }}>
@@ -100,6 +132,10 @@ export default function StudentProfile() {
                   <option value="Male">Male</option>
                   <option value="Female">Female</option>
                 </select>
+              </div>
+              <div className="mb-3">
+                <label className="ap-label">Email address</label>
+                <input type="email" className="ap-input" value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} placeholder="you@example.com" />
               </div>
               <div className="mb-3">
                 <label className="ap-label">Parent / guardian contact</label>

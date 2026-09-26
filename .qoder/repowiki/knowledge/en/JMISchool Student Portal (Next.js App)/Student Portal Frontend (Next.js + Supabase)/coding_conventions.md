@@ -1,0 +1,5 @@
+- Supabase queries are issued directly from components/pages via the shared `supabase` client rather than through a data-access layer.
+- Role checks are centralized in `utils/authUtils.js` (`isAdmin`, `isTeacher`, `isDev`, `canTakeAttendance`) and passed as predicate functions instead of inline table lookups.
+- Fire-and-forget side effects (audit logging, email notifications) wrap all DB/network calls in try/catch and log via `console.warn`/`console.error` so failures never propagate to user flows.
+- Developer accounts are hard-coded in both `authUtils.DEV_EMAILS` and `api/auditLog.DEV_EMAILS_EXCLUDED` and treated specially (always developer, never audited).
+- Components use the `"use client"` directive and consume global state through the `StudentContext` exported by `StudentShell.jsx` rather than props drilling.

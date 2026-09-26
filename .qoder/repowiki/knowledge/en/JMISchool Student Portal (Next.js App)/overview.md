@@ -1,0 +1,1 @@
+Root of the JMISchool student portal, a Next.js 16 app that authenticates learners and renders per-class dashboards backed by Supabase.

@@ -1,0 +1,1 @@
+Next.js client-side student portal that authenticates learners by name+token, renders per-class dashboards, and reads/writes school data through Supabase.

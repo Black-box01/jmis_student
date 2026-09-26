@@ -1,0 +1,2 @@
+- Public environment variables are prefixed with `NEXT_PUBLIC_` and re-exported through `next.config.mjs` rather than accessed directly from `process.env`.
+- Linting follows the Next.js recommended rules via `eslint-config-next` with the React Hooks plugin enabled.

@@ -1,0 +1,1 @@
+Requires `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` environment variables at build time (read in `supabaseClient.js`); email sending additionally requires a Next.js API route at `/api/send-email`.

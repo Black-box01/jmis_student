@@ -1,0 +1,32 @@
+# 知识卡导出索引文件
+schema_version: 1
+locale: en-US
+branch: main
+nodes_managed: true
+exported_at: "2026-09-26T06:33:12Z"
+modules:
+    "":
+        dir_name: JMISchool Student Portal (Next.js App)
+        title: JMISchool Student Portal (Next.js App)
+        scope:
+            - README.md
+            - .gitignore
+            - package.json
+            - package-lock.json
+            - next.config.mjs
+            - eslint.config.mjs
+            - jsconfig.json
+        source_files: []
+        children:
+            - shared_source
+        depends_on: []
+        related_to: []
+    shared_source:
+        dir_name: Student Portal Frontend (Next.js + Supabase)
+        title: Student Portal Frontend (Next.js + Supabase)
+        scope:
+            - src/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to: []

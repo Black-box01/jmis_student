@@ -1,0 +1,1 @@
+Next.js App Router client components (`"use client"`), Supabase JS client (`@supabase/supabase-js`), React Icons (`react-icons/ri`), react-toastify for notifications, CSS Modules via plain `.css` files under `styles/`.

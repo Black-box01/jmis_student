@@ -1,0 +1,1 @@
+Standard Next.js scripts: `npm run dev` starts the development server, `npm run build` produces the production bundle, `npm run start` serves it, and `npm run lint` runs Next's built-in linter.

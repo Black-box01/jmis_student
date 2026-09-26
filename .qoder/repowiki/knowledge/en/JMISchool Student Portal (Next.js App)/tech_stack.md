@@ -1,0 +1,1 @@
+Next.js 16 + React 19 on the client, Supabase JS client v2 for data/auth, Bootstrap 5 with react-bootstrap for UI, react-toastify for notifications, and ESM-only ESLint 9 config.

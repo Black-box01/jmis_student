@@ -105,6 +105,18 @@ export default function StudentResultCheck() {
       }
       if (studentError) toast.warn("Student passport image not available, but showing result.");
 
+      // tokenCount now lives on jmis_student (single source of truth). Carry the
+      // student's remaining budget into the result payload so the result card's
+      // exhausted-gate and per-view decrement act on the student's count instead
+      // of the legacy per-result value (which is absent for students with no row).
+      if (resultData && studentData && typeof studentData.tokenCount === "number") {
+        resultData.tokenCount = studentData.tokenCount;
+      }
+      // Guarantee the result card can key the decrement back to the student row.
+      if (resultData && !resultData.studentId && studentData?.id) {
+        resultData.studentId = studentData.id;
+      }
+
       try {
         localStorage.setItem("studentResultData", JSON.stringify(resultData));
         localStorage.setItem("studentPassportData", JSON.stringify(studentData || {}));

@@ -32,8 +32,8 @@ const NAV = [
   { href: "/results", label: "Check Results", icon: RiBarChartBoxLine },
   { href: "/attendance", label: "Attendance", icon: RiTimeLine },
   { href: "/assignments", label: "Assignments", icon: RiFileTextLine },
-  { href: "/notes", label: "Notes", icon: RiBookOpenLine },
-  { href: "/lesson_plans", label: "Lesson Coverage", icon: RiDraftLine },
+  { href: "/notes", label: "E-Notes", icon: RiBookOpenLine },
+  { href: "/lesson_plans", label: "Lesson Plans", icon: RiDraftLine },
   { href: "/announcements", label: "Announcements", icon: RiMegaphoneLine },
   { href: "/chat", label: "Messages", icon: RiMessage2Line },
   { href: "/profile", label: "My Profile", icon: RiUserLine },
@@ -43,6 +43,8 @@ export default function StudentShell({ children }) {
   const [state, setState] = useState({ phase: "checking" }); // checking | ready | disabled | signedout | error
   const [scope, setScope] = useState(null);
   const [collapsed, setCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
 
@@ -89,6 +91,22 @@ export default function StudentShell({ children }) {
     return () => unsubscribe();
   }, [resolve, router]);
 
+  // Track mobile viewport: below 800px the sidebar becomes an off-canvas
+  // drawer opened from the topbar hamburger instead of a permanent rail.
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const mq = window.matchMedia("(max-width: 800px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener?.("change", update);
+    return () => mq.removeEventListener?.("change", update);
+  }, []);
+
+  // Auto-close the mobile drawer on navigation.
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
   const signOut = async () => {
     clearStudentSession();
     setState({ phase: "signedout" });
@@ -129,14 +147,25 @@ export default function StudentShell({ children }) {
 
   const ctxValue = { ...scope, signOut, reload: resolve };
 
+  const showLabels = isMobile || !collapsed;
+  const toggleSidebar = () => (isMobile ? setMobileOpen((o) => !o) : setCollapsed((c) => !c));
+
   return (
     <StudentContext.Provider value={ctxValue}>
-      <div className={"staff-shell" + (collapsed ? " collapsed" : "")}>
+      <div className={"staff-shell" + (collapsed ? " collapsed" : "") + (isMobile && mobileOpen ? " mobile-open" : "")}>
         <ToastContainer position="top-center" />
+        {isMobile && mobileOpen && (
+          <div className="staff-scrim" onClick={() => setMobileOpen(false)} aria-hidden="true" />
+        )}
         <aside className="staff-side">
+          <div className="staff-side-head">
+            <button className="staff-side-collapse" onClick={toggleSidebar} title={isMobile ? "Close menu" : collapsed ? "Expand sidebar" : "Collapse sidebar"} aria-label="Toggle sidebar">
+              <RiMenuLine />
+            </button>
+          </div>
           <div className="staff-side-brand">
             <img src="/logo.jpg" alt="JMIS" />
-            {!collapsed && (
+            {showLabels && (
               <div>
                 <b>Student Portal</b>
                 <span>JMIS School</span>
@@ -148,32 +177,34 @@ export default function StudentShell({ children }) {
               const active = pathname === href || pathname.startsWith(href + "/");
               return (
                 <Link key={href} href={href} className={"staff-navitem" + (active ? " active" : "")}>
-                  <Icon /> {!collapsed && <span>{label}</span>}
+                  <Icon /> {showLabels && <span>{label}</span>}
                 </Link>
               );
             })}
           </nav>
           <div className="staff-side-foot">
-            <button className="staff-navitem" onClick={() => setCollapsed((c) => !c)} title="Toggle sidebar">
-              <RiMenuLine /> {!collapsed && <span>Collapse</span>}
-            </button>
-            <button className="staff-navitem danger" onClick={signOut}>
-              <RiLogoutBoxRLine /> {!collapsed && <span>Sign out</span>}
+            <button className="staff-signout" onClick={signOut} title="Sign out">
+              <RiLogoutBoxRLine /> {showLabels && <span>Sign out</span>}
             </button>
           </div>
         </aside>
         <main className="staff-main">
           <header className="staff-topbar">
-            <div>
-              <b>{scope.student.name}</b>
-              <span className="ap-muted">
-                {scope.student.class}
-                {scope.session ? ` · ${scope.session}` : ""}
-                {scope.term ? ` · ${scope.term}` : ""}
-              </span>
+            <div className="staff-topbar-left">
+              <button className="staff-menu-btn" onClick={() => setMobileOpen(true)} aria-label="Open menu">
+                <RiMenuLine />
+              </button>
+              <div className="staff-topbar-id">
+                <b>{scope.student.name}</b>
+                <span className="ap-muted">
+                  {scope.student.class}
+                  {scope.session ? ` · ${scope.session}` : ""}
+                  {scope.term ? ` · ${scope.term}` : ""}
+                </span>
+              </div>
             </div>
             {process.env.NEXT_PUBLIC_WEBSITE_URL && (
-              <a className="ap-btn sm ghost" href={process.env.NEXT_PUBLIC_WEBSITE_URL} target="_blank" rel="noopener noreferrer">
+              <a className="ap-btn sm ghost staff-website-link" href={process.env.NEXT_PUBLIC_WEBSITE_URL} target="_blank" rel="noopener noreferrer">
                 School website ↗
               </a>
             )}

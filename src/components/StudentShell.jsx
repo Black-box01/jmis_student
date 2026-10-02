@@ -8,12 +8,9 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import {
   RiDashboardLine,
-  RiMedalLine,
   RiBookOpenLine,
   RiFileTextLine,
-  RiNodeTree,
   RiDraftLine,
-  RiChatNewLine,
   RiMegaphoneLine,
   RiTimeLine,
   RiBarChartBoxLine,
@@ -36,10 +33,7 @@ const NAV = [
   { href: "/attendance", label: "Attendance", icon: RiTimeLine },
   { href: "/assignments", label: "Assignments", icon: RiFileTextLine },
   { href: "/notes", label: "Notes", icon: RiBookOpenLine },
-  { href: "/scheme_of_work", label: "Scheme of Work", icon: RiNodeTree },
   { href: "/lesson_plans", label: "Lesson Coverage", icon: RiDraftLine },
-  { href: "/participation", label: "Participation", icon: RiMedalLine },
-  { href: "/reviews", label: "Teacher Reviews", icon: RiChatNewLine },
   { href: "/announcements", label: "Announcements", icon: RiMegaphoneLine },
   { href: "/chat", label: "Messages", icon: RiMessage2Line },
   { href: "/profile", label: "My Profile", icon: RiUserLine },

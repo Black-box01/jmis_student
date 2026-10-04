@@ -45,8 +45,19 @@ export default function StudentShell({ children }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  // True when this tab was opened by an admin via "Sign in as Student" — the
+  // /impersonate landing sets this sessionStorage flag before handing off here.
+  const [impersonating, setImpersonating] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
+
+  useEffect(() => {
+    try {
+      setImpersonating(sessionStorage.getItem("jmis_impersonating") === "1");
+    } catch {
+      /* ignore */
+    }
+  }, []);
 
   const resolve = useCallback(async () => {
     if (!getStoredSession()) {
@@ -108,6 +119,11 @@ export default function StudentShell({ children }) {
   }, [pathname]);
 
   const signOut = async () => {
+    try {
+      sessionStorage.removeItem("jmis_impersonating");
+    } catch {
+      /* ignore */
+    }
     clearStudentSession();
     setState({ phase: "signedout" });
     router.replace("/login");
@@ -209,6 +225,22 @@ export default function StudentShell({ children }) {
               </a>
             )}
           </header>
+          {impersonating && (
+            <div
+              style={{
+                background: "#fff4e5",
+                color: "#8a5a00",
+                border: "1px solid #f0d9a8",
+                borderBottom: "none",
+                padding: "8px 16px",
+                fontSize: "0.85rem",
+                fontWeight: 600,
+              }}
+            >
+              You are viewing as {scope.student.name} (administrator preview) — actions here act on this
+              student's real record. Close this tab when done.
+            </div>
+          )}
           <div className="staff-content">{children}</div>
         </main>
       </div>
